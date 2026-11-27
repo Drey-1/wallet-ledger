@@ -1,8 +1,9 @@
 #!/usr/bin/env -S node
+import { pathToFileURL } from 'url';
 import type { Contract as Start } from '../../snapshots/16deee1c4b2b95c47c8b1b236e563463e1c41ebfd1f7e8581c5933cbdbeedcc8/contract';
-import startContract from '../../snapshots/16deee1c4b2b95c47c8b1b236e563463e1c41ebfd1f7e8581c5933cbdbeedcc8/contract.json' with { type: 'json' };
+import startContract from '../../snapshots/16deee1c4b2b95c47c8b1b236e563463e1c41ebfd1f7e8581c5933cbdbeedcc8/contract.json'
 import type { Contract as End } from '../../snapshots/85dc89d20fb8aadbc3d9a5d0add0db79eb5e29c30d9205792eb965090e770473/contract';
-import endContract from '../../snapshots/85dc89d20fb8aadbc3d9a5d0add0db79eb5e29c30d9205792eb965090e770473/contract.json' with { type: 'json' };
+import endContract from '../../snapshots/85dc89d20fb8aadbc3d9a5d0add0db79eb5e29c30d9205792eb965090e770473/contract.json'
 import { Migration, MigrationCLI, col, lit, sql } from '@prisma/orm-postgres/migration';
 
 export default class M extends Migration<Start, End> {
@@ -30,4 +31,4 @@ export default class M extends Migration<Start, End> {
   }
 }
 
-MigrationCLI.run(import.meta.url, M);
+MigrationCLI.run(pathToFileURL(__filename).href, M);
