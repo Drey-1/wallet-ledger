@@ -11,6 +11,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
       validate: validateEnv,
     }),
     HealthModule,
+    AuthModule,
   ],
   controllers: [],
   providers: [],
