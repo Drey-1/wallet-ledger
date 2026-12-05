@@ -11,7 +11,7 @@ import { argon2id, argon2Verify } from 'hash-wasm';
 import jwt from 'jsonwebtoken';
 import { db } from '../../prisma/db.js';
 import { ConfigService } from '@nestjs/config';
-import { hashOptions } from 'src/hashOptions';
+import { hashOptions } from '../../hashOptions';
 
 @Injectable()
 export class AuthService {
@@ -84,7 +84,7 @@ export class AuthService {
   async me(userId: string) {
     const user = await db.orm.public.User.whereUnique({ id: userId }).first();
     if (!user) {
-      throw new NotFoundException('User not found');
+      throw new UnauthorizedException('User not found');
     }
     return { id: user.id, email: user.email };
   }
