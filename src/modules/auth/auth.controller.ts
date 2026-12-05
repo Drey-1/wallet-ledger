@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post, Req, UseGuards } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, Req, UseGuards } from '@nestjs/common';
 import { AuthService } from './auth.service.js';
 import { CreateUserDto } from './dto/create-user.dto.js';
 import { ValidateUserDto } from './dto/validate-user.dto.js';
@@ -15,6 +15,7 @@ export class AuthController {
   }
 
   @Post('auth/login')
+  @HttpCode(200)
   async login(@Body() dto: ValidateUserDto) {
     const { email, password } = dto;
     return await this.authService.validateUser(email, password);
