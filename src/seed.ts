@@ -1,5 +1,5 @@
-import { db } from './prisma/db.js';
-import { seedSystem } from './seedSystem.js';
+import { db } from './prisma/db';
+import { seedSystem } from './seedSystem';
 
 seedSystem()
   .catch((error) => {
