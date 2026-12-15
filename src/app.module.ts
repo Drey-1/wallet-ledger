@@ -7,6 +7,7 @@ import { AuthModule } from './modules/auth/auth.module.js';
 @Module({
   imports: [
     ConfigModule.forRoot({
+      envFilePath: process.env.NODE_ENV === 'test' ? '.env.test' : '.env',
       isGlobal: true,
       validate: validateEnv,
     }),
